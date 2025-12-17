@@ -1,0 +1,65 @@
+<div class="row">
+    <div class="column side">
+        <%- include('header') %>
+    </div>
+
+    <div class="column middle">
+        <% if (!profile) { %>
+            <h2>Your Portfolio</h2>
+            <form action="/portfolio" method="POST" enctype="multipart/form-data">
+                <input type="text" name="title" placeholder="Project Title" required>
+                <textarea name="description" placeholder="Project Description" required></textarea>
+                <input type="url" name="link" placeholder="Project Link (optional)">
+                <label for="media">Upload Media:</label>
+                <input type="file" name="media" accept="image/*,video/*">
+                <button type="submit">Add Portfolio</button>
+            </form>
+        <% } %>
+
+        <div class="portfolio-list">
+            <% portfolios.forEach(portfolio => { %>
+                <div class="portfolio-item">
+                    <h3><%= portfolio.title %></h3>
+                    <p><%= portfolio.description %></p>
+                    <% if (portfolio.link) { %>
+                        <a href="<%= portfolio.link %>" target="_blank">View Project</a>
+                    <% } %>
+                    <% if (portfolio.media) { %>
+                        <div class="portfolio-media">
+                            <% if (portfolio.media.endsWith('.mp4') || portfolio.media.endsWith('.webm')) { %>
+                                <video controls>
+                                    <source src="<%= portfolio.media %>" type="video/mp4">
+                                </video>
+                            <% } else { %>
+                                <img src="<%= portfolio.media %>" alt="Portfolio Media">
+                            <% } %>
+                        </div>
+                    <% } %>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+
+    <div class="column side">
+        <h3>Other Users</h3>
+        <ul>
+            <% users.forEach(otherUser => { %>
+                <% if (otherUser._id.toString() !== user._id.toString()) { %>
+                    <li>
+                        <img src="<%= otherUser.profilePicture %>" alt="pic">
+                        <a href="/portfolio/<%= otherUser._id %>" class="links"><%= otherUser.username %></a>
+                        <button class="follow-button" onclick="toggleFollow('<%= otherUser._id %>')">
+                            <% if (followedUsers.includes(otherUser._id.toString())) { %> 
+                                Unfollow 
+                            <% } else { %> 
+                                Follow 
+                            <% } %>
+                        </button>
+                    </li>
+                <% } %>
+            <% }) %>
+        </ul>
+    </div>
+</div>
+
+<script src="/scripts.js"></script>
