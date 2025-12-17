@@ -41,4 +41,4 @@ jobs:
         docker build -t collabspace-frontend ./frontend
 
     - name: CI Pipeline Completed
-      run: echo "CI/CD pipeline completed successfully"
+      run: echo "CI/CD pipeline created successfullty"
