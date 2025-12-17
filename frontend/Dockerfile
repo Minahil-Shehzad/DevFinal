@@ -1,20 +1,12 @@
-# Use official Node.js image
-FROM node:18
+FROM nginx:alpine
 
-# Set working directory
-WORKDIR /app
+# Remove default nginx website
+RUN rm -rf /usr/share/nginx/html/*
 
-# Copy package.json and package-lock.json if frontend uses npm
-COPY package*.json ./
+# Copy frontend static files
+COPY public /usr/share/nginx/html
+COPY views /usr/share/nginx/html
 
-# Install dependencies
-RUN npm install
+EXPOSE 80
 
-# Copy frontend code
-COPY . .
-
-# Expose port (optional if using Node server for frontend)
-EXPOSE 3000
-
-# Start the frontend server (adjust if using static hosting)
-CMD ["npm", "start"]
+CMD ["nginx", "-g", "daemon off;"]
